@@ -1,6 +1,6 @@
-
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
@@ -41,9 +41,9 @@ export default function CashierSidebar({
     const { error } = await supabase.auth.signOut();
 
     if (error) {
-    console.error("Gagal logout:", error.message);
-    setIsLoggingOut(false);
-    return;
+      console.error("Gagal logout:", error.message);
+      setIsLoggingOut(false);
+      return;
     }
 
     router.replace("/login");
@@ -66,27 +66,41 @@ export default function CashierSidebar({
   };
 
   const sidebarContent = (
-    <div className="flex h-full flex-col bg-slate-900 text-white">
+    <div className="flex h-full flex-col bg-[#0D261C] text-white">
       {/* Logo / Header */}
-      <div className="border-b border-slate-700 px-6 py-5">
-        <h1 className="text-xl font-bold tracking-wide">
-          POS System
-        </h1>
-        <p className="mt-1 text-sm text-slate-400">
-          Cashier Panel
-        </p>
+      <div className="flex h-20 items-center gap-3 border-b border-[#1C3B2E] px-6">
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#294E3E] bg-[#133225]">
+          <Image
+            src="/images/kasir.jpeg"
+            alt="Logo KasirKu"
+            width={1080}
+            height={1080}
+            className="h-full w-full object-contain"
+          />
+        </div>
+
+        <div>
+          <h1 className="text-xl font-bold text-white">
+            Kasir<span className="text-[#E5B94C]">Ku</span>
+          </h1>
+          <p className="text-xs text-[#9FB3AA]">
+            Cashier Panel
+          </p>
+        </div>
       </div>
 
       {/* Profile */}
-      <div className="border-b border-slate-700 px-5 py-4">
-        <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-600 font-bold">
+      <div className="border-b border-[#1C3B2E] px-4 py-4">
+        <div className="flex items-center gap-3 rounded-xl border border-[#234537] bg-[#133225] p-3">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#E5B94C] font-bold text-[#0D261C]">
             K
           </div>
 
-          <div>
-            <p className="text-sm font-semibold">Kasir</p>
-            <p className="text-xs text-slate-400">
+          <div className="min-w-0">
+            <p className="truncate text-sm font-semibold text-white">
+              Kasir
+            </p>
+            <p className="truncate text-xs text-[#9FB3AA]">
               Cashier Account
             </p>
           </div>
@@ -94,8 +108,8 @@ export default function CashierSidebar({
       </div>
 
       {/* Menu */}
-      <nav className="flex-1 space-y-2 px-3 py-5">
-        <p className="mb-3 px-3 text-xs font-semibold uppercase tracking-wider text-slate-500">
+      <nav className="flex-1 space-y-1.5 px-4 py-6">
+        <p className="mb-3 px-3 text-xs font-semibold uppercase tracking-wider text-[#88A196]">
           Menu Utama
         </p>
 
@@ -107,13 +121,22 @@ export default function CashierSidebar({
               key={item.href}
               href={item.href}
               onClick={() => setIsOpen(false)}
-              className={`flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition ${
+              className={`relative flex items-center gap-3 rounded-xl px-4 py-3 text-sm transition-all duration-200 ${
                 active
-                  ? "bg-blue-600 text-white shadow-lg shadow-blue-900/20"
-                  : "text-slate-300 hover:bg-slate-800 hover:text-white"
+                  ? "bg-[#EFE9D8] font-semibold text-[#0D261C]"
+                  : "font-medium text-[#D8E2DD] hover:bg-[#153528] hover:text-white"
               }`}
             >
-              <span className="text-lg">{item.icon}</span>
+              {active && (
+                <span
+                  aria-hidden="true"
+                  className="h-4 w-1 shrink-0 rounded-full bg-[#C9972C]"
+                />
+              )}
+
+              <span className="w-5 text-center text-lg leading-none">
+                {item.icon}
+              </span>
               <span>{item.name}</span>
             </Link>
           );
@@ -121,13 +144,14 @@ export default function CashierSidebar({
       </nav>
 
       {/* Logout */}
-      <div className="border-t border-slate-700 p-4">
+      <div className="border-t border-[#1C3B2E] p-4">
         <button
+          type="button"
           onClick={handleLogout}
           disabled={isLoggingOut}
-          className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-red-400 transition hover:bg-red-500/10 hover:text-red-300 disabled:cursor-not-allowed disabled:opacity-50"
+          className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#FCA5A5] transition hover:bg-[#2B1719] hover:text-[#FECACA] disabled:cursor-not-allowed disabled:opacity-50"
         >
-          <span>🚪</span>
+          <span className="text-lg leading-none text-[#F87171]">↪</span>
           <span>
             {isLoggingOut ? "Sedang keluar..." : "Logout"}
           </span>
@@ -139,20 +163,35 @@ export default function CashierSidebar({
   return (
     <div className="min-h-screen bg-gray-100">
       {/* Desktop Sidebar */}
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 md:block">
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 border-r border-[#1C3B2E] md:block">
         {sidebarContent}
       </aside>
 
       {/* Mobile Header */}
-      <div className="sticky top-0 z-40 flex items-center justify-between border-b border-gray-200 bg-white px-4 py-3 md:hidden">
-        <div>
-          <h1 className="font-bold text-gray-800">POS System</h1>
-          <p className="text-xs text-gray-500">Cashier Panel</p>
+      <div className="sticky top-0 z-40 flex items-center justify-between border-b border-[#1C3B2E] bg-[#0D261C] px-4 py-3 text-white md:hidden">
+        <div className="flex items-center gap-2.5">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#294E3E] bg-[#133225]">
+            <Image
+              src="/images/kasir.jpeg"
+              alt="Logo KasirKu"
+              width={64}
+              height={64}
+              className="h-full w-full object-contain"
+            />
+          </div>
+
+          <div>
+            <h1 className="font-bold text-white">
+              Kasir<span className="text-[#E5B94C]">Ku</span>
+            </h1>
+            <p className="text-xs text-[#9FB3AA]">Cashier Panel</p>
+          </div>
         </div>
 
         <button
+          type="button"
           onClick={() => setIsOpen(!isOpen)}
-          className="rounded-lg border border-gray-200 px-3 py-2 text-gray-700 hover:bg-gray-100"
+          className="rounded-lg p-2 text-[#D8E2DD] transition hover:bg-[#153528] hover:text-white"
           aria-label="Toggle menu"
         >
           {isOpen ? "✕" : "☰"}
@@ -167,7 +206,7 @@ export default function CashierSidebar({
             onClick={() => setIsOpen(false)}
           />
 
-          <aside className="fixed inset-y-0 left-0 z-50 w-64 md:hidden">
+          <aside className="fixed inset-y-0 left-0 z-50 w-64 border-r border-[#1C3B2E] shadow-xl md:hidden">
             {sidebarContent}
           </aside>
         </>

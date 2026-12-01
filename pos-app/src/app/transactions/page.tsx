@@ -77,134 +77,130 @@ export default async function TransactionsPage() {
   return (
     <TransactionSidebar>
     <main className="min-h-screen bg-slate-100 p-6 md:p-8">
-      <div className="mx-auto max-w-6xl">
-        <div className="mb-6">
-          <Link
-            href={profile.role === "admin" ? "/dashboard" : "/pos"}
-            className="text-sm font-medium text-blue-600 hover:underline"
-          >
-            ← Kembali
-          </Link>
+  <div className="mx-auto max-w-6xl">
+    <div className="mb-6">
+      <p className="mt-0 text-sm text-stone-500">
+        KasirKu / Transaksi
+      </p>
 
-          <p className="mt-5 text-sm text-slate-500">
-            POS App / Transaksi
-          </p>
+      <h1 className="mt-2 text-3xl font-bold tracking-tight text-[#0D261C]">
+        Riwayat Transaksi
+      </h1>
 
-          <h1 className="mt-2 text-3xl font-bold text-slate-800">
-            Riwayat Transaksi
-          </h1>
+      <p className="mt-2 text-stone-600">
+        {profile.role === "admin"
+          ? "Menampilkan seluruh transaksi dari semua kasir."
+          : "Menampilkan riwayat transaksi yang kamu lakukan."}
+      </p>
+    </div>
 
-          <p className="mt-2 text-slate-600">
-            {profile.role === "admin"
-              ? "Menampilkan seluruh transaksi dari semua kasir."
-              : "Menampilkan riwayat transaksi yang kamu lakukan."}
-          </p>
-        </div>
-
-        <div className="mb-6 grid gap-4 sm:grid-cols-2">
-          <div className="rounded-xl bg-white p-5 shadow-sm">
-            <p className="text-sm text-slate-500">Jumlah Transaksi</p>
-            <p className="mt-2 text-2xl font-bold text-slate-800">
-              {(orders ?? []).length}
-            </p>
-          </div>
-
-          <div className="rounded-xl bg-white p-5 shadow-sm">
-            <p className="text-sm text-slate-500">Total Penjualan Selesai</p>
-            <p className="mt-2 text-2xl font-bold text-green-700">
-              {formatRupiah(totalSales)}
-            </p>
-          </div>
-        </div>
-
-        <section className="overflow-hidden rounded-xl bg-white shadow-sm">
-          <div className="border-b border-slate-100 p-5">
-            <h2 className="font-bold text-slate-800">
-              Daftar Transaksi
-            </h2>
-          </div>
-
-          {!orders || orders.length === 0 ? (
-            <div className="p-10 text-center">
-              <p className="font-medium text-slate-700">
-                Belum ada transaksi.
-              </p>
-              <p className="mt-2 text-sm text-slate-500">
-                Transaksi yang berhasil dilakukan akan muncul di sini.
-              </p>
-            </div>
-          ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-sm">
-                <thead className="bg-slate-50 text-slate-600">
-                  <tr>
-                    <th className="px-5 py-4">No. Transaksi</th>
-                    <th className="px-5 py-4">Tanggal</th>
-                    <th className="px-5 py-4">Kasir</th>
-                    <th className="px-5 py-4">Total</th>
-                    <th className="px-5 py-4">Status</th>
-                    {profile.role === "admin" && (
-                    <th className="px-5 py-4 text-center">Detail</th>
-                    )}
-                  </tr>
-                </thead>
-
-                <tbody className="divide-y divide-slate-100">
-                  {orders.map((order) => (
-                    <tr key={order.id}>
-                      <td className="px-5 py-4 font-semibold text-slate-800">
-                        #{order.id}
-                      </td>
-
-                      <td className="whitespace-nowrap px-5 py-4 text-slate-600">
-                        {formatDate(order.created_at)}
-                      </td>
-
-                      <td className="px-5 py-4 text-slate-700">
-                        {cashierMap.get(order.user_id) ?? "Tidak diketahui"}
-                      </td>
-
-                      <td className="whitespace-nowrap px-5 py-4 font-semibold text-slate-800">
-                        {formatRupiah(Number(order.total))}
-                      </td>
-
-                      <td className="px-5 py-4">
-                        <span
-                          className={
-                            order.status === "completed"
-                              ? "rounded-full bg-green-100 px-3 py-1 text-xs font-medium text-green-700"
-                              : order.status === "cancelled"
-                                ? "rounded-full bg-red-100 px-3 py-1 text-xs font-medium text-red-700"
-                                : "rounded-full bg-amber-100 px-3 py-1 text-xs font-medium text-amber-700"
-                          }
-                        >
-                          {order.status === "completed"
-                            ? "Selesai"
-                            : order.status === "cancelled"
-                              ? "Dibatalkan"
-                              : "Menunggu"}
-                        </span>
-                      </td>
-
-                    {profile.role === "admin" && (
-                      <td className="px-5 py-4 text-center">
-                        <Link
-                          href={`/transactions/${order.id}`}
-                          className="inline-block rounded-lg bg-blue-600 px-3 py-2 font-medium text-white hover:bg-blue-700"
-                        >
-                          Lihat
-                        </Link>
-                      </td>
-                    )}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
-        </section>
+    <div className="mb-6 grid gap-4 sm:grid-cols-2">
+      <div className="rounded-xl border border-stone-200/80 bg-white p-5 shadow-sm">
+        <p className="text-sm text-stone-500">Jumlah Transaksi</p>
+        <p className="mt-2 text-2xl font-bold text-[#0D261C]">
+          {(orders ?? []).length}
+        </p>
       </div>
-    </main>
+
+      <div className="rounded-xl border border-stone-200/80 bg-white p-5 shadow-sm">
+        <p className="text-sm text-stone-500">Total Penjualan Selesai</p>
+        <p className="mt-2 text-2xl font-bold text-green-700">
+          {formatRupiah(totalSales)}
+        </p>
+      </div>
+    </div>
+
+    <section className="overflow-hidden rounded-xl border border-stone-200/80 bg-white shadow-sm">
+      <div className="border-b border-stone-100 p-5">
+        <h2 className="font-bold text-[#0D261C]">
+          Daftar Transaksi
+        </h2>
+      </div>
+
+      {!orders || orders.length === 0 ? (
+        <div className="p-10 text-center">
+          <p className="font-medium text-stone-700">
+            Belum ada transaksi.
+          </p>
+          <p className="mt-2 text-sm text-stone-500">
+            Transaksi yang berhasil dilakukan akan muncul di sini.
+          </p>
+        </div>
+      ) : (
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-sm">
+            <thead className="bg-[#FAF8F3] text-stone-600">
+              <tr>
+                <th className="px-5 py-4 font-semibold">No. Transaksi</th>
+                <th className="px-5 py-4 font-semibold">Tanggal</th>
+                <th className="px-5 py-4 font-semibold">Kasir</th>
+                <th className="px-5 py-4 font-semibold">Total</th>
+                <th className="px-5 py-4 font-semibold">Status</th>
+                {profile.role === "admin" && (
+                  <th className="px-5 py-4 text-center font-semibold">Detail</th>
+                )}
+              </tr>
+            </thead>
+
+            <tbody className="divide-y divide-stone-100">
+              {orders.map((order) => (
+                <tr
+                  key={order.id}
+                  className="transition hover:bg-[#FAF8F3]/60"
+                >
+                  <td className="px-5 py-4 font-semibold text-[#0D261C]">
+                    #{order.id}
+                  </td>
+
+                  <td className="whitespace-nowrap px-5 py-4 text-stone-600">
+                    {formatDate(order.created_at)}
+                  </td>
+
+                  <td className="px-5 py-4 text-stone-700">
+                    {cashierMap.get(order.user_id) ?? "Tidak diketahui"}
+                  </td>
+
+                  <td className="whitespace-nowrap px-5 py-4 font-semibold text-stone-800">
+                    {formatRupiah(Number(order.total))}
+                  </td>
+
+                  <td className="whitespace-nowrap px-5 py-4">
+                    <span
+                      className={
+                        order.status === "completed"
+                          ? "rounded-full bg-emerald-100 px-3 py-1 text-xs font-medium text-emerald-800"
+                          : order.status === "cancelled"
+                            ? "rounded-full bg-red-100 px-3 py-1 text-xs font-medium text-red-700"
+                            : "rounded-full bg-[#FAF4E4] px-3 py-1 text-xs font-medium text-[#8A5A00]"
+                      }
+                    >
+                      {order.status === "completed"
+                        ? "Selesai"
+                        : order.status === "cancelled"
+                          ? "Dibatalkan"
+                          : "Menunggu"}
+                    </span>
+                  </td>
+
+                  {profile.role === "admin" && (
+                    <td className="px-5 py-4 text-center">
+                      <Link
+                        href={`/transactions/${order.id}`}
+                        className="inline-block rounded-lg bg-[#0D261C] px-3.5 py-2 font-medium text-white transition hover:bg-[#15382A]"
+                      >
+                        Lihat
+                      </Link>
+                    </td>
+                  )}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </section>
+  </div>
+</main>
  </TransactionSidebar>
   );
 }

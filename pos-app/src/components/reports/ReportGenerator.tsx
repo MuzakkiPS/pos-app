@@ -398,59 +398,59 @@ export default function ReportGenerator({
   }
 
   return (
-    <div>
-      {/* Filter tanggal */}
-      <section className="rounded-xl bg-white p-5 shadow-sm">
-        <h2 className="text-lg font-bold text-slate-800">
-          Filter Periode Laporan
-        </h2>
+   <div>
+  {/* Filter tanggal */}
+  <section className="rounded-xl border border-stone-200/80 bg-white p-5 shadow-sm">
+    <h2 className="text-lg font-bold text-[#0D261C]">
+      Filter Periode Laporan
+    </h2>
 
-        <div className="mt-5 grid gap-4 sm:grid-cols-2">
-          <div>
-            <label
-              htmlFor="startDate"
-              className="mb-2 block text-sm font-medium text-slate-700"
-            >
-              Tanggal Awal
-            </label>
+    <div className="mt-5 grid gap-4 sm:grid-cols-2">
+      <div>
+        <label
+          htmlFor="startDate"
+          className="mb-2 block text-sm font-medium text-stone-700"
+        >
+          Tanggal Awal
+        </label>
 
-            <input
-              id="startDate"
-              type="date"
-              value={startDate}
-              max={endDate}
-              onChange={(event) => setStartDate(event.target.value)}
-              className="w-full rounded-lg border border-slate-300 px-4 py-3"
-            />
-          </div>
+        <input
+          id="startDate"
+          type="date"
+          value={startDate}
+          max={endDate}
+          onChange={(event) => setStartDate(event.target.value)}
+          className="w-full rounded-lg border border-stone-300 bg-white px-4 py-3 text-sm text-stone-900 outline-none transition focus:border-[#0D261C] focus:ring-2 focus:ring-[#0D261C]/15"
+        />
+      </div>
 
-          <div>
-            <label
-              htmlFor="endDate"
-              className="mb-2 block text-sm font-medium text-slate-700"
-            >
-              Tanggal Akhir
-            </label>
+      <div>
+        <label
+          htmlFor="endDate"
+          className="mb-2 block text-sm font-medium text-stone-700"
+        >
+          Tanggal Akhir
+        </label>
 
-            <input
-              id="endDate"
-              type="date"
-              value={endDate}
-              min={startDate}
-              onChange={(event) => setEndDate(event.target.value)}
-              className="w-full rounded-lg border border-slate-300 px-4 py-3"
-            />
-          </div>
-        </div>
+        <input
+          id="endDate"
+          type="date"
+          value={endDate}
+          min={startDate}
+          onChange={(event) => setEndDate(event.target.value)}
+          className="w-full rounded-lg border border-stone-300 bg-white px-4 py-3 text-sm text-stone-900 outline-none transition focus:border-[#0D261C] focus:ring-2 focus:ring-[#0D261C]/15"
+        />
+      </div>
+    </div>
 
         <button
-          type="button"
-          onClick={loadReport}
-          disabled={loading}
-          className="mt-5 rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
-        >
-          {loading ? "Mengambil Data..." : "Tampilkan Laporan"}
-        </button>
+  type="button"
+  onClick={loadReport}
+  disabled={loading}
+  className="mt-5 rounded-lg bg-[#0D261C] px-6 py-3 font-semibold text-white transition hover:bg-[#15382A] disabled:cursor-not-allowed disabled:opacity-50"
+>
+  {loading ? "Mengambil Data..." : "Tampilkan Laporan"}
+</button>
 
         {errorMessage && (
           <p
@@ -513,62 +513,75 @@ export default function ReportGenerator({
             />
           </div>
 
-          <section className="mt-6 overflow-hidden rounded-xl bg-white shadow-sm">
-            <div className="border-b border-slate-100 p-5">
-              <h2 className="font-bold text-slate-800">
-                Rincian Transaksi
-              </h2>
-              <p className="mt-1 text-sm text-slate-500">
-                {orders.length} transaksi ditemukan dalam periode ini.
-              </p>
-            </div>
+        <section className="mt-6 overflow-hidden rounded-xl border border-stone-200/80 bg-white shadow-sm">
+  <div className="border-b border-stone-100 p-5">
+    <h2 className="font-bold text-[#0D261C]">
+      Rincian Transaksi
+    </h2>
+    <p className="mt-1 text-sm text-stone-500">
+      {orders.length} transaksi ditemukan dalam periode ini.
+    </p>
+  </div>
 
-            {orders.length === 0 ? (
-              <p className="p-8 text-center text-slate-500">
-                Tidak ada transaksi pada periode yang dipilih.
-              </p>
-            ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full text-left text-sm">
-                  <thead className="bg-slate-50 text-slate-600">
-                    <tr>
-                      <th className="px-5 py-4">No. Transaksi</th>
-                      <th className="px-5 py-4">Tanggal</th>
-                      <th className="px-5 py-4">Kasir</th>
-                      <th className="px-5 py-4">Total</th>
-                      <th className="px-5 py-4">Status</th>
-                    </tr>
-                  </thead>
+  {orders.length === 0 ? (
+    <p className="p-8 text-center text-sm text-stone-500">
+      Tidak ada transaksi pada periode yang dipilih.
+    </p>
+  ) : (
+    <div className="overflow-x-auto">
+      <table className="w-full text-left text-sm">
+        <thead className="bg-[#FAF8F3] text-stone-600">
+          <tr>
+            <th className="px-5 py-4 font-semibold">No. Transaksi</th>
+            <th className="px-5 py-4 font-semibold">Tanggal</th>
+            <th className="px-5 py-4 font-semibold">Kasir</th>
+            <th className="px-5 py-4 font-semibold">Total</th>
+            <th className="px-5 py-4 font-semibold">Status</th>
+          </tr>
+        </thead>
 
-                  <tbody className="divide-y divide-slate-100">
-                    {orders.map((order) => (
-                      <tr key={order.id}>
-                        <td className="px-5 py-4 font-semibold">
-                          #{order.id}
-                        </td>
-                        <td className="whitespace-nowrap px-5 py-4">
-                          {formatDate(order.created_at)}
-                        </td>
-                        <td className="px-5 py-4">
-                          {order.cashier_name}
-                        </td>
-                        <td className="whitespace-nowrap px-5 py-4 font-semibold">
-                          {formatRupiah(Number(order.total))}
-                        </td>
-                        <td className="px-5 py-4">
-                          {order.status === "completed"
-                            ? "Selesai"
-                            : order.status === "cancelled"
-                              ? "Dibatalkan"
-                              : "Menunggu"}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
-          </section>
+        <tbody className="divide-y divide-stone-100">
+          {orders.map((order) => (
+            <tr
+              key={order.id}
+              className="transition hover:bg-[#FAF8F3]/60"
+            >
+              <td className="px-5 py-4 font-semibold text-[#0D261C]">
+                #{order.id}
+              </td>
+              <td className="whitespace-nowrap px-5 py-4 text-stone-600">
+                {formatDate(order.created_at)}
+              </td>
+              <td className="px-5 py-4 text-stone-700">
+                {order.cashier_name}
+              </td>
+              <td className="whitespace-nowrap px-5 py-4 font-semibold text-stone-800">
+                {formatRupiah(Number(order.total))}
+              </td>
+              <td className="whitespace-nowrap px-5 py-4">
+                <span
+                  className={
+                    order.status === "completed"
+                      ? "rounded-full bg-emerald-100 px-3 py-1 text-xs font-medium text-emerald-800"
+                      : order.status === "cancelled"
+                        ? "rounded-full bg-red-100 px-3 py-1 text-xs font-medium text-red-700"
+                        : "rounded-full bg-[#FAF4E4] px-3 py-1 text-xs font-medium text-[#8A5A00]"
+                  }
+                >
+                  {order.status === "completed"
+                    ? "Selesai"
+                    : order.status === "cancelled"
+                      ? "Dibatalkan"
+                      : "Menunggu"}
+                </span>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )}
+</section>
         </>
       )}
     </div>

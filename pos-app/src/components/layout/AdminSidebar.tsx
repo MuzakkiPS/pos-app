@@ -1,6 +1,6 @@
-
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
@@ -41,6 +41,7 @@ export default function AdminSidebar({
 }) {
   const pathname = usePathname();
   const router = useRouter();
+
   const [mobileOpen, setMobileOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
 
@@ -72,23 +73,36 @@ export default function AdminSidebar({
 
   const sidebarContent = (
     <>
-      <div className="flex h-20 items-center gap-3 border-b border-slate-700 px-6">
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-xl font-bold text-white">
-          P
+      {/* Logo dan Identitas */}
+      <div className="flex h-20 items-center gap-3 border-b border-[#1C3B2E] px-6">
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#294E3E] bg-[#133225]">
+          <Image
+            src="/images/kasir.jpeg"
+            alt="Logo KasirKu"
+            width={1080}
+            height={1080}
+            className="h-full w-full object-contain"
+          />
         </div>
 
         <div>
-          <h1 className="text-xl font-bold text-white">POS App</h1>
-          <p className="text-xs text-slate-400">Admin Panel</p>
+          <h1 className="text-xl font-bold text-white">
+            Kasir<span className="text-[#E5B94C]">Ku</span>
+          </h1>
+
+          <p className="text-xs text-[#9FB3AA]">
+            Admin Panel
+          </p>
         </div>
       </div>
 
+      {/* Menu Navigasi */}
       <div className="px-4 py-6">
-        <p className="mb-3 px-3 text-xs font-semibold uppercase tracking-wider text-slate-400">
+        <p className="mb-3 px-3 text-xs font-semibold uppercase tracking-wider text-[#88A196]">
           Menu Utama
         </p>
 
-        <nav className="space-y-2">
+        <nav className="space-y-1.5">
           {menuItems.map((item) => {
             const active = isActive(item.href);
 
@@ -97,34 +111,49 @@ export default function AdminSidebar({
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className={`flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium transition ${
+                className={`relative flex items-center gap-3 rounded-xl px-4 py-3 text-sm transition-all duration-200 ${
                   active
-                    ? "bg-blue-600 text-white shadow-lg shadow-blue-950/20"
-                    : "text-slate-300 hover:bg-slate-800 hover:text-white"
+                    ? "bg-[#EFE9D8] font-semibold text-[#0D261C]"
+                    : "font-medium text-[#D8E2DD] hover:bg-[#153528] hover:text-white"
                 }`}
               >
-                <span className="w-5 text-center text-lg">
+                {active && (
+                  <span
+                    aria-hidden="true"
+                    className="h-4 w-1 shrink-0 rounded-full bg-[#C9972C]"
+                  />
+                )}
+
+                <span
+                  className={`w-5 text-center text-lg leading-none ${
+                    active ? "text-[#0D261C]" : "text-[#9AB2A7]"
+                  }`}
+                >
                   {item.icon}
                 </span>
 
-                {item.name}
+                <span>{item.name}</span>
               </Link>
             );
           })}
         </nav>
       </div>
 
-      <div className="mt-auto border-t border-slate-700 p-4">
-        <div className="mb-4 flex items-center gap-3 rounded-lg bg-slate-800 p-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-600 font-bold text-white">
+      {/* Administrator dan Logout */}
+      <div className="mt-auto border-t border-[#1C3B2E] p-4">
+        <div className="mb-3 flex items-center gap-3 rounded-xl border border-[#234537] bg-[#133225] p-3">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#E5B94C] font-bold text-[#0D261C]">
             A
           </div>
 
-          <div>
-            <p className="text-sm font-semibold text-white">
+          <div className="min-w-0">
+            <p className="truncate text-sm font-semibold text-white">
               Administrator
             </p>
-            <p className="text-xs text-slate-400">Admin</p>
+
+            <p className="truncate text-xs text-[#9FB3AA]">
+              Admin
+            </p>
           </div>
         </div>
 
@@ -132,40 +161,56 @@ export default function AdminSidebar({
           type="button"
           onClick={handleLogout}
           disabled={loggingOut}
-          className="flex w-full items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium text-red-300 transition hover:bg-red-500/10 hover:text-red-200 disabled:opacity-50"
+          className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#FCA5A5] transition hover:bg-[#2B1719] hover:text-[#FECACA] disabled:opacity-50"
         >
-          <span className="text-lg">↪</span>
-          {loggingOut ? "Sedang logout..." : "Logout"}
+          <span className="text-lg leading-none text-[#F87171]">↪</span>
+
+          <span>{loggingOut ? "Sedang logout..." : "Logout"}</span>
         </button>
       </div>
     </>
   );
 
   return (
-    <div className="min-h-screen bg-slate-100">
-      {/* Header mobile */}
-      <header className="sticky top-0 z-30 flex h-16 items-center justify-between bg-slate-900 px-4 text-white lg:hidden">
-        <div className="flex items-center gap-2">
-          <span className="font-bold">POS App</span>
-          <span className="text-xs text-slate-400">Admin</span>
+    <div className="min-h-screen bg-white">
+      {/* Header Mobile */}
+      <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-[#1C3B2E] bg-[#0D261C] px-4 text-white lg:hidden">
+        <div className="flex items-center gap-2.5">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#294E3E] bg-[#133225]">
+            <Image
+              src="/images/kasir.jpeg"
+              alt="Logo KasirKu"
+              width={64}
+              height={64}
+              className="h-full w-full object-contain"
+            />
+          </div>
+
+          <span className="font-bold text-white">
+            Kasir<span className="text-[#E5B94C]">Ku</span>
+          </span>
+
+          <span className="text-xs text-[#9FB3AA]">
+            Admin
+          </span>
         </div>
 
         <button
           type="button"
           onClick={() => setMobileOpen(!mobileOpen)}
-          className="rounded-lg p-2 hover:bg-slate-800"
+          className="rounded-lg p-2 text-[#D8E2DD] transition hover:bg-[#153528] hover:text-white"
           aria-label="Buka menu navigasi"
         >
           {mobileOpen ? "✕" : "☰"}
         </button>
       </header>
 
-      {/* Sidebar desktop */}
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col bg-slate-900 lg:flex">
+      {/* Sidebar Desktop */}
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col border-r border-[#1C3B2E] bg-[#0D261C] lg:flex">
         {sidebarContent}
       </aside>
 
-      {/* Sidebar mobile */}
+      {/* Sidebar Mobile */}
       {mobileOpen && (
         <div className="fixed inset-0 z-40 lg:hidden">
           <button
@@ -175,13 +220,13 @@ export default function AdminSidebar({
             className="absolute inset-0 bg-black/50"
           />
 
-          <aside className="relative flex h-full w-72 flex-col bg-slate-900 shadow-xl">
+          <aside className="relative flex h-full w-72 flex-col border-r border-[#1C3B2E] bg-[#0D261C] shadow-xl">
             {sidebarContent}
           </aside>
         </div>
       )}
 
-      {/* Konten halaman */}
+      {/* Konten Halaman */}
       <div className="lg:pl-64">
         {children}
       </div>

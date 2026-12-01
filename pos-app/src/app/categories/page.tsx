@@ -34,13 +34,6 @@ export default async function CategoriesPage() {
     <main className="min-h-screen bg-slate-100 p-6 md:p-8">
       <div className="mx-auto max-w-5xl">
         <div className="mb-6">
-          <Link
-            href="/dashboard"
-            className="text-sm font-medium text-blue-600 hover:underline"
-          >
-            ← Kembali ke Dashboard
-          </Link>
-
           <p className="mt-5 text-sm text-slate-500">
             POS App / Kategori
           </p>

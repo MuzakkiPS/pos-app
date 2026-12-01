@@ -181,71 +181,71 @@ return (
     {/* pb-28 memberi ruang agar konten tidak tertutup sticky bar di mobile */}
     <div className="grid gap-6 pb-28 lg:grid-cols-[1.5fr_1fr] lg:pb-0">
       {/* Daftar Menu */}
-      <section className="rounded-xl bg-white p-4 shadow-sm sm:p-5">
-        <h2 className="text-xl font-bold text-slate-800">Daftar Menu</h2>
+      <section className="rounded-xl border border-stone-200/80 bg-white p-4 shadow-sm sm:p-5">
+  <h2 className="text-xl font-bold text-[#0D261C]">Daftar Menu</h2>
 
-        {products.length === 0 ? (
-          <p className="mt-6 rounded-lg bg-slate-50 p-6 text-center text-slate-500">
-            Belum ada produk yang tersedia untuk dijual.
-          </p>
-        ) : (
-          <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
-            {products.map((product) => {
-              const inCartQty =
-                cart.find((item) => item.product.id === product.id)
-                  ?.quantity ?? 0;
+  {products.length === 0 ? (
+    <p className="mt-6 rounded-lg border border-dashed border-stone-300 bg-[#FAF8F3]/60 p-6 text-center text-sm text-stone-500">
+      Belum ada produk yang tersedia untuk dijual.
+    </p>
+  ) : (
+    <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
+      {products.map((product) => {
+        const inCartQty =
+          cart.find((item) => item.product.id === product.id)
+            ?.quantity ?? 0;
 
-              return (
-                <button
-                  key={product.id}
-                  type="button"
-                  onClick={() => addProduct(product)}
-                  disabled={loading}
-                  className={`relative overflow-hidden rounded-xl border text-left transition hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 disabled:opacity-50 ${
-                    inCartQty > 0
-                      ? "border-blue-500 ring-1 ring-blue-500"
-                      : "border-slate-200 hover:border-blue-400"
-                  }`}
-                >
-                  {inCartQty > 0 && (
-                    <span
-                      className="absolute right-2 top-2 z-10 flex h-7 min-w-7 items-center justify-center rounded-full bg-blue-600 px-2 text-sm font-bold text-white shadow"
-                      aria-label={`${inCartQty} di keranjang`}
-                    >
-                      {inCartQty}
-                    </span>
-                  )}
+        return (
+          <button
+            key={product.id}
+            type="button"
+            onClick={() => addProduct(product)}
+            disabled={loading}
+            className={`group relative overflow-hidden rounded-xl border bg-white text-left transition hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D261C] disabled:opacity-50 ${
+              inCartQty > 0
+                ? "border-[#0D261C] bg-[#FAF8F3]/40 ring-1 ring-[#0D261C]"
+                : "border-stone-200 hover:border-[#C9972C]"
+            }`}
+          >
+            {inCartQty > 0 && (
+              <span
+                className="absolute right-2 top-2 z-10 flex h-7 min-w-7 items-center justify-center rounded-full bg-[#0D261C] px-2 text-sm font-bold text-[#E5B94C] shadow"
+                aria-label={`${inCartQty} di keranjang`}
+              >
+                {inCartQty}
+              </span>
+            )}
 
-                  {product.photo ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={product.photo}
-                      alt={product.name}
-                      className="h-28 w-full object-cover sm:h-32"
-                    />
-                  ) : (
-                    <div className="flex h-28 items-center justify-center bg-slate-100 text-sm text-slate-400 sm:h-32">
-                      Tidak ada foto
-                    </div>
-                  )}
+            {product.photo ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={product.photo}
+                alt={product.name}
+                className="h-28 w-full object-cover transition duration-300 group-hover:scale-[1.02] sm:h-32"
+              />
+            ) : (
+              <div className="flex h-28 items-center justify-center bg-[#FAF8F3] text-sm text-stone-400 sm:h-32">
+                Tidak ada foto
+              </div>
+            )}
 
-                  <div className="p-3">
-                    <p className="font-semibold text-slate-800">
-                      {product.name}
-                    </p>
-                    <p className="mt-1 text-xs text-slate-500">
-                      {product.category}
-                    </p>
-                    <p className="mt-2 font-bold text-blue-600">
-                      {formatRupiah(product.price)}
-                    </p>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-        )}
-      </section>
+            <div className="p-3">
+              <p className="font-semibold text-[#0D261C]">
+                {product.name}
+              </p>
+              <p className="mt-1 text-xs text-stone-500">
+                {product.category}
+              </p>
+              <p className="mt-2 font-bold text-black">
+                {formatRupiah(product.price)}
+              </p>
+            </div>
+          </button>
+        );
+      })}
+    </div>
+  )}
+</section>
 
       {/* Backdrop bottom sheet (hanya mobile) */}
       <div
@@ -323,12 +323,12 @@ return (
                       onClick={() => updateQuantity(item.product.id, -1)}
                       disabled={loading}
                       aria-label={`Kurangi ${item.product.name}`}
-                      className="h-9 w-9 rounded-md bg-slate-100 font-bold"
+                      className="h-9 w-9 rounded-md bg-slate-100 font-bold text-gray-500 "
                     >
                       -
                     </button>
 
-                    <span className="min-w-6 text-center font-semibold">
+                    <span className="min-w-6 text-center font-semibold text-gray-500">
                       {item.quantity}
                     </span>
 
@@ -337,7 +337,7 @@ return (
                       onClick={() => updateQuantity(item.product.id, 1)}
                       disabled={loading}
                       aria-label={`Tambah ${item.product.name}`}
-                      className="h-9 w-9 rounded-md bg-slate-100 font-bold"
+                      className="h-9 w-9 rounded-md bg-slate-100 font-bold text-gray-500"
                     >
                       +
                     </button>
@@ -378,7 +378,7 @@ return (
               onChange={(e) => setCash(e.target.value)}
               disabled={loading || cart.length === 0}
               placeholder="Masukkan uang pelanggan"
-              className="w-full rounded-lg border border-slate-300 px-4 py-3 outline-none focus:border-blue-500 disabled:bg-slate-100"
+              className="w-full rounded-lg border border-slate-300 px-4 py-3 outline-none focus:border-blue-500 disabled:bg-slate-100 text-black"
             />
           </div>
 
@@ -416,7 +416,7 @@ return (
               !Number.isSafeInteger(cashAmount) ||
               cashAmount < total
             }
-            className="w-full rounded-lg bg-blue-600 px-5 py-3 font-semibold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+            className="w-full rounded-lg bg-[#0D261C] px-5 py-3 font-semibold text-white hover:bg-[#15382A] disabled:cursor-not-allowed disabled:opacity-50"
           >
             {loading ? "Memproses..." : "Bayar Sekarang"}
           </button>

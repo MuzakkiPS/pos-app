@@ -113,7 +113,7 @@ export default async function TransactionDetailPage({ params }: PageProps) {
   };
 
   return (
-    <AdminSidebar>
+    <TransactionSidebar>
       <main className="min-h-screen bg-gray-100 p-4 md:p-8">
         <div className="mx-auto max-w-6xl space-y-6">
           {/* Header */}
@@ -230,7 +230,7 @@ export default async function TransactionDetailPage({ params }: PageProps) {
                 {/* Desktop table */}
                 <div className="hidden overflow-x-auto md:block">
                   <table className="w-full text-left">
-                    <thead className="bg-gray-50 text-sm text-gray-500">
+                    <thead className="bg-[#FAF8F3] text-sm text-gray-500">
                       <tr>
                         <th className="px-6 py-4 font-medium">No.</th>
                         <th className="px-6 py-4 font-medium">Nama Produk</th>
@@ -356,6 +356,6 @@ export default async function TransactionDetailPage({ params }: PageProps) {
           </div>
         </div>
       </main>
-    </AdminSidebar>
+    </TransactionSidebar>
   );
 }

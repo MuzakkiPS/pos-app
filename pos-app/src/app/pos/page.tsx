@@ -1,7 +1,6 @@
 
 import { requireUser } from "@/src/lib/auth";
 import POSInterface from "@/src/components/pos/POSInterface";
-import CashierSidebar from "@/src/components/layout/TransactionSidebar";
 import TransactionSidebar from "@/src/components/layout/TransactionSidebar";
 
 export default async function POSPage() {

@@ -178,136 +178,151 @@ export default function ProductForm({ categories, product }: Props) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
-      <div>
-        <label htmlFor="productName" className="mb-2 block text-sm font-medium text-slate-700">
-          Nama Produk
-        </label>
-        <input
-          id="productName"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          placeholder="Contoh: Nasi Goreng"
-          maxLength={150}
-          required
-          disabled={loading}
-          className="w-full rounded-lg border border-slate-300 px-4 py-3 outline-none focus:border-blue-500 text-black"
+  <div>
+    <label
+      htmlFor="productName"
+      className="mb-2 block text-sm font-medium text-stone-700"
+    >
+      Nama Produk
+    </label>
+    <input
+      id="productName"
+      value={name}
+      onChange={(e) => setName(e.target.value)}
+      placeholder="Contoh: Nasi Goreng"
+      maxLength={150}
+      required
+      disabled={loading}
+      className="w-full rounded-lg border border-stone-300 px-4 py-3 text-stone-900 outline-none transition focus:border-[#0D261C] focus:ring-2 focus:ring-[#0D261C]/15 disabled:bg-stone-100"
+    />
+  </div>
+
+  <div>
+    <label
+      htmlFor="category"
+      className="mb-2 block text-sm font-medium text-stone-700"
+    >
+      Kategori
+    </label>
+    <select
+      id="category"
+      value={categoryId}
+      onChange={(e) => setCategoryId(e.target.value)}
+      required
+      disabled={loading}
+      className="w-full rounded-lg border border-stone-300 bg-white px-4 py-3 text-stone-900 outline-none transition focus:border-[#0D261C] focus:ring-2 focus:ring-[#0D261C]/15 disabled:bg-stone-100"
+    >
+      <option value="">Pilih kategori</option>
+      {categories.map((category) => (
+        <option key={category.id} value={category.id}>
+          {category.name}
+        </option>
+      ))}
+    </select>
+  </div>
+
+  <div>
+    <label
+      htmlFor="price"
+      className="mb-2 block text-sm font-medium text-stone-700"
+    >
+      Harga (Rp)
+    </label>
+    <input
+      id="price"
+      type="number"
+      min="0"
+      step="1"
+      value={price}
+      onChange={(e) => setPrice(e.target.value)}
+      placeholder="Contoh: 15000"
+      required
+      disabled={loading}
+      className="w-full rounded-lg border border-stone-300 px-4 py-3 text-stone-900 outline-none transition focus:border-[#0D261C] focus:ring-2 focus:ring-[#0D261C]/15 disabled:bg-stone-100"
+    />
+  </div>
+
+  <div>
+    <label
+      htmlFor="photo"
+      className="mb-2 block text-sm font-medium text-stone-700"
+    >
+      Foto Produk (opsional, maksimal 5 MB)
+    </label>
+    <input
+      id="photo"
+      type="file"
+      accept="image/jpeg,image/png,image/webp"
+      disabled={loading}
+      onChange={(e) => setPhoto(e.target.files?.[0] ?? null)}
+      className="w-full rounded-lg border border-stone-300 bg-white p-3 text-sm text-stone-700 file:mr-4 file:rounded-md file:border-0 file:bg-[#EFE9D8] file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-[#0D261C] hover:file:bg-[#E4DCC4]"
+    />
+
+    {(preview || existingPhotoUrl) && (
+      <div className="mt-3">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={preview ?? existingPhotoUrl ?? ""}
+          alt="Pratinjau foto produk"
+          className="h-40 w-40 rounded-lg border border-stone-200 object-cover"
         />
-      </div>
-
-      <div>
-        <label htmlFor="category" className="mb-2 block text-sm font-medium text-slate-700">
-          Kategori
-        </label>
-        <select
-          id="category"
-          value={categoryId}
-          onChange={(e) => setCategoryId(e.target.value)}
-          required
-          disabled={loading}
-          className="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 outline-none focus:border-blue-500 text-black"
-        >
-          <option value="">Pilih kategori</option>
-          {categories.map((category) => (
-            <option key={category.id} value={category.id}>
-              {category.name}
-            </option>
-          ))}
-        </select>
-      </div>
-
-      <div>
-        <label htmlFor="price" className="mb-2 block text-sm font-medium text-slate-700">
-          Harga (Rp)
-        </label>
-        <input
-          id="price"
-          type="number"
-          min="0"
-          step="1"
-          value={price}
-          onChange={(e) => setPrice(e.target.value)}
-          placeholder="Contoh: 15000"
-          required
-          disabled={loading}
-          className="w-full rounded-lg border border-slate-300 px-4 py-3 outline-none focus:border-blue-500 text-black"
-        />
-      </div>
-
-      <div>
-        <label htmlFor="photo" className="mb-2 block text-sm font-medium text-slate-700">
-          Foto Produk (opsional, maksimal 5 MB)
-        </label>
-        <input
-          id="photo"
-          type="file"
-          accept="image/jpeg,image/png,image/webp"
-          disabled={loading}
-          onChange={(e) => setPhoto(e.target.files?.[0] ?? null)}
-          className="w-full rounded-lg border border-slate-300 p-3 text-sm text-black"
-        />
-
-        {(preview || existingPhotoUrl) && (
-          <div className="mt-3">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={preview ?? existingPhotoUrl ?? ""}
-              alt="Pratinjau foto produk"
-              className="h-40 w-40 rounded-lg border border-slate-200 object-cover"
-            />
-            {photo && (
-              <button
-                type="button"
-                onClick={() => setPhoto(null)}
-                className="mt-2 block text-sm text-red-600 hover:underline"
-              >
-                Batalkan foto baru
-              </button>
-            )}
-          </div>
+        {photo && (
+          <button
+            type="button"
+            onClick={() => setPhoto(null)}
+            className="mt-2 block text-sm font-medium text-red-600 transition hover:text-red-700 hover:underline"
+          >
+            Batalkan foto baru
+          </button>
         )}
       </div>
+    )}
+  </div>
 
-      <label className="flex items-center gap-3 rounded-lg bg-slate-50 p-4">
-        <input
-          type="checkbox"
-          checked={isAvailable}
-          onChange={(e) => setIsAvailable(e.target.checked)}
-          disabled={loading}
-          className="h-4 w-4"
-        />
-        <span className="text-sm font-medium text-slate-700">
-          Produk tersedia untuk dijual
-        </span>
-      </label>
+  <label className="flex cursor-pointer items-center gap-3 rounded-lg border border-[#E6DFC8] bg-[#FAF8F3] p-4 transition hover:bg-[#F5F1E6]">
+    <input
+      type="checkbox"
+      checked={isAvailable}
+      onChange={(e) => setIsAvailable(e.target.checked)}
+      disabled={loading}
+      className="h-4 w-4 rounded border-stone-300 accent-[#0D261C]"
+    />
+    <span className="text-sm font-medium text-[#0D261C]">
+      Produk tersedia untuk dijual
+    </span>
+  </label>
 
-      {errorMessage && (
-        <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">
-          {errorMessage}
-        </p>
-      )}
+  {errorMessage && (
+    <p
+      role="alert"
+      className="rounded-lg bg-red-50 p-3 text-sm text-red-700"
+    >
+      {errorMessage}
+    </p>
+  )}
 
-      <div className="flex flex-wrap gap-3">
-        <button
-          type="submit"
-          disabled={loading}
-          className="rounded-lg bg-blue-600 px-5 py-3 font-semibold text-white hover:bg-blue-700 disabled:opacity-60"
-        >
-          {loading
-            ? "Menyimpan..."
-            : isEditing
-              ? "Simpan Perubahan"
-              : "Tambah Produk"}
-        </button>
+  <div className="flex flex-wrap gap-3 pt-1">
+    <button
+      type="submit"
+      disabled={loading}
+      className="rounded-lg bg-[#0D261C] px-5 py-3 font-semibold text-white transition hover:bg-[#15382A] disabled:cursor-not-allowed disabled:opacity-60"
+    >
+      {loading
+        ? "Menyimpan..."
+        : isEditing
+          ? "Simpan Perubahan"
+          : "Tambah Produk"}
+    </button>
 
-        <button
-          type="button"
-          onClick={() => router.push("/products")}
-          disabled={loading}
-          className="rounded-lg border border-slate-300 px-5 py-3 font-medium text-slate-700 hover:bg-slate-50"
-        >
-          Batal
-        </button>
-      </div>
-    </form>
+    <button
+      type="button"
+      onClick={() => router.push("/products")}
+      disabled={loading}
+      className="rounded-lg border border-stone-300 px-5 py-3 font-medium text-stone-700 transition hover:bg-stone-50 disabled:opacity-60"
+    >
+      Batal
+    </button>
+  </div>
+</form>
   );
 }
