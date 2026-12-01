@@ -10,16 +10,66 @@ type CashierSidebarProps = {
   children: React.ReactNode;
 };
 
-const menuItems = [
+function CashierNavIcon({
+  name,
+  className = "h-[18px] w-[18px] shrink-0",
+}: {
+  name: "pos" | "transactions";
+  className?: string;
+}) {
+  switch (name) {
+    case "pos":
+      return (
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={1.85}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className={className}
+          aria-hidden="true"
+        >
+          <circle cx="8" cy="21" r="1.5" />
+          <circle cx="19" cy="21" r="1.5" />
+          <path d="M2.5 3h2l2.68 12.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 1.94-1.52L23 6H6" />
+        </svg>
+      );
+    case "transactions":
+      return (
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={1.85}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className={className}
+          aria-hidden="true"
+        >
+          <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
+          <rect x="9" y="3" width="6" height="4" rx="1" />
+          <path d="M9 12h6" />
+          <path d="M9 16h4" />
+        </svg>
+      );
+  }
+}
+
+const menuItems: {
+  name: string;
+  href: string;
+  icon: "pos" | "transactions";
+}[] = [
   {
     name: "Transaksi Baru",
     href: "/pos",
-    icon: "🛒",
+    icon: "pos",
   },
   {
     name: "Riwayat Transaksi",
     href: "/transactions",
-    icon: "📋",
+    icon: "transactions",
   },
 ];
 
@@ -134,9 +184,12 @@ export default function CashierSidebar({
                 />
               )}
 
-              <span className="w-5 text-center text-lg leading-none">
-                {item.icon}
-              </span>
+              <CashierNavIcon
+                name={item.icon}
+                className={`h-[18px] w-[18px] ${
+                  active ? "text-[#0D261C]" : "text-[#9AB2A7]"
+                }`}
+              />
               <span>{item.name}</span>
             </Link>
           );
@@ -151,7 +204,20 @@ export default function CashierSidebar({
           disabled={isLoggingOut}
           className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#FCA5A5] transition hover:bg-[#2B1719] hover:text-[#FECACA] disabled:cursor-not-allowed disabled:opacity-50"
         >
-          <span className="text-lg leading-none text-[#F87171]">↪</span>
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={1.85}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="h-[18px] w-[18px] shrink-0 text-[#F87171]"
+            aria-hidden="true"
+          >
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" y1="12" x2="9" y2="12" />
+          </svg>
           <span>
             {isLoggingOut ? "Sedang keluar..." : "Logout"}
           </span>
@@ -194,7 +260,36 @@ export default function CashierSidebar({
           className="rounded-lg p-2 text-[#D8E2DD] transition hover:bg-[#153528] hover:text-white"
           aria-label="Toggle menu"
         >
-          {isOpen ? "✕" : "☰"}
+          {isOpen ? (
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="h-5 w-5"
+              aria-hidden="true"
+            >
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          ) : (
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="h-5 w-5"
+              aria-hidden="true"
+            >
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          )}
         </button>
       </div>
 

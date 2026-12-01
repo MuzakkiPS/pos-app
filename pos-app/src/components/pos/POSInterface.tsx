@@ -461,7 +461,7 @@ return (
         <button
           type="button"
           onClick={() => setCartOpen(true)}
-          className="relative rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white hover:bg-blue-700"
+          className="relative rounded-lg bg-[#15382A] px-6 py-3 font-semibold text-white hover:bg-[#0D261C]"
         >
           Keranjang
           {totalItems > 0 && (

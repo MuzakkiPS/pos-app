@@ -6,31 +6,134 @@ import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import { createClient } from "@/src/lib/supabase/client";
 
-const menuItems = [
+function NavIcon({
+  name,
+  className = "h-4 w-4 shrink-0",
+}: {
+  name: "dashboard" | "categories" | "products" | "transactions" | "reports";
+  className?: string;
+}) {
+  switch (name) {
+    case "dashboard":
+      return (
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={1.85}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className={className}
+          aria-hidden="true"
+        >
+          <rect x="3" y="3" width="7" height="9" rx="1.5" />
+          <rect x="14" y="3" width="7" height="5" rx="1.5" />
+          <rect x="14" y="12" width="7" height="9" rx="1.5" />
+          <rect x="3" y="16" width="7" height="5" rx="1.5" />
+        </svg>
+      );
+    case "categories":
+      return (
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={1.85}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className={className}
+          aria-hidden="true"
+        >
+          <path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z" />
+          <circle cx="7.5" cy="7.5" r="1.25" fill="currentColor" stroke="none" />
+        </svg>
+      );
+    case "products":
+      return (
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={1.85}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className={className}
+          aria-hidden="true"
+        >
+          <path d="M16.5 9.4 7.55 4.24" />
+          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+          <polyline points="3.29 7 12 12 20.71 7" />
+          <line x1="12" y1="22" x2="12" y2="12" />
+        </svg>
+      );
+    case "transactions":
+      return (
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={1.85}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className={className}
+          aria-hidden="true"
+        >
+          <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1-2-1Z" />
+          <path d="M8 7h8" />
+          <path d="M8 11h8" />
+          <path d="M8 15h5" />
+        </svg>
+      );
+    case "reports":
+      return (
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={1.85}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className={className}
+          aria-hidden="true"
+        >
+          <path d="M3 3v18h18" />
+          <path d="M7 16v-5" />
+          <path d="M12 16V7" />
+          <path d="M17 16v-3" />
+        </svg>
+      );
+  }
+}
+
+const menuItems: {
+  name: string;
+  href: string;
+  icon: "dashboard" | "categories" | "products" | "transactions" | "reports";
+}[] = [
   {
     name: "Dashboard",
     href: "/dashboard",
-    icon: "▦",
+    icon: "dashboard",
   },
   {
     name: "Kategori",
     href: "/categories",
-    icon: "▤",
+    icon: "categories",
   },
   {
     name: "Produk",
     href: "/products",
-    icon: "□",
+    icon: "products",
   },
   {
     name: "Transaksi",
     href: "/transactions",
-    icon: "▣",
+    icon: "transactions",
   },
   {
     name: "Laporan",
     href: "/reports",
-    icon: "▥",
+    icon: "reports",
   },
 ];
 
@@ -124,13 +227,12 @@ export default function AdminSidebar({
                   />
                 )}
 
-                <span
-                  className={`w-5 text-center text-lg leading-none ${
+                <NavIcon
+                  name={item.icon}
+                  className={`h-[18px] w-[18px] ${
                     active ? "text-[#0D261C]" : "text-[#9AB2A7]"
                   }`}
-                >
-                  {item.icon}
-                </span>
+                />
 
                 <span>{item.name}</span>
               </Link>
@@ -163,7 +265,20 @@ export default function AdminSidebar({
           disabled={loggingOut}
           className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#FCA5A5] transition hover:bg-[#2B1719] hover:text-[#FECACA] disabled:opacity-50"
         >
-          <span className="text-lg leading-none text-[#F87171]">↪</span>
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={1.85}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="h-[18px] w-[18px] shrink-0 text-[#F87171]"
+            aria-hidden="true"
+          >
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" y1="12" x2="9" y2="12" />
+          </svg>
 
           <span>{loggingOut ? "Sedang logout..." : "Logout"}</span>
         </button>
@@ -201,7 +316,36 @@ export default function AdminSidebar({
           className="rounded-lg p-2 text-[#D8E2DD] transition hover:bg-[#153528] hover:text-white"
           aria-label="Buka menu navigasi"
         >
-          {mobileOpen ? "✕" : "☰"}
+          {mobileOpen ? (
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="h-5 w-5"
+              aria-hidden="true"
+            >
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          ) : (
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="h-5 w-5"
+              aria-hidden="true"
+            >
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          )}
         </button>
       </header>
 
