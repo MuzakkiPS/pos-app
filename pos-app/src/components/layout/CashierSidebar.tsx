@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createClient } from "@/src/lib/supabase/client";
 
 type CashierSidebarProps = {
@@ -80,8 +80,39 @@ export default function CashierSidebar({
   const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
   const supabase = createClient();
+
+  // Saat drawer mobile terbuka: tutup dengan Escape + kunci scroll halaman belakang.
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
+
+    // Tutup otomatis jika layar membesar ke breakpoint desktop.
+    const mediaQuery = window.matchMedia("(min-width: 768px)");
+    const handleBreakpoint = (event: MediaQueryListEvent) => {
+      if (event.matches) setIsOpen(false);
+    };
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    document.addEventListener("keydown", handleKeyDown);
+    mediaQuery.addEventListener("change", handleBreakpoint);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", handleKeyDown);
+      mediaQuery.removeEventListener("change", handleBreakpoint);
+    };
+  }, [isOpen]);
 
   const handleLogout = async () => {
     if (isLoggingOut) return;
@@ -171,10 +202,10 @@ export default function CashierSidebar({
               key={item.href}
               href={item.href}
               onClick={() => setIsOpen(false)}
-              className={`relative flex items-center gap-3 rounded-xl px-4 py-3 text-sm transition-all duration-200 ${
+              className={`relative flex items-center gap-3 rounded-xl px-4 py-3 text-sm transition-all duration-200 ease-out active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100 ${
                 active
                   ? "bg-[#EFE9D8] font-semibold text-[#0D261C]"
-                  : "font-medium text-[#D8E2DD] hover:bg-[#153528] hover:text-white"
+                  : "font-medium text-[#D8E2DD] hover:bg-[#153528] hover:text-white active:bg-[#1A3D2D]"
               }`}
             >
               {active && (
@@ -186,7 +217,7 @@ export default function CashierSidebar({
 
               <CashierNavIcon
                 name={item.icon}
-                className={`h-[18px] w-[18px] ${
+                className={`h-[18px] w-[18px] transition-colors duration-200 motion-reduce:transition-none ${
                   active ? "text-[#0D261C]" : "text-[#9AB2A7]"
                 }`}
               />
@@ -202,7 +233,7 @@ export default function CashierSidebar({
           type="button"
           onClick={handleLogout}
           disabled={isLoggingOut}
-          className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#FCA5A5] transition hover:bg-[#2B1719] hover:text-[#FECACA] disabled:cursor-not-allowed disabled:opacity-50"
+          className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#FCA5A5] transition-all duration-200 hover:bg-[#2B1719] hover:text-[#FECACA] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none motion-reduce:active:scale-100"
         >
           <svg
             viewBox="0 0 24 24"
@@ -255,57 +286,59 @@ export default function CashierSidebar({
         </div>
 
         <button
+          ref={toggleRef}
           type="button"
-          onClick={() => setIsOpen(!isOpen)}
-          className="rounded-lg p-2 text-[#D8E2DD] transition hover:bg-[#153528] hover:text-white"
-          aria-label="Toggle menu"
+          onClick={() => setIsOpen((prev) => !prev)}
+          className="rounded-lg p-2 text-[#D8E2DD] transition duration-200 hover:bg-[#153528] hover:text-white active:scale-95 motion-reduce:transition-none motion-reduce:active:scale-100"
+          aria-label={isOpen ? "Tutup menu" : "Buka menu"}
+          aria-expanded={isOpen}
+          aria-controls="cashier-mobile-drawer"
         >
-          {isOpen ? (
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={2}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="h-5 w-5"
-              aria-hidden="true"
-            >
-              <line x1="18" y1="6" x2="6" y2="18" />
-              <line x1="6" y1="6" x2="18" y2="18" />
-            </svg>
-          ) : (
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={2}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="h-5 w-5"
-              aria-hidden="true"
-            >
-              <line x1="3" y1="6" x2="21" y2="6" />
-              <line x1="3" y1="12" x2="21" y2="12" />
-              <line x1="3" y1="18" x2="21" y2="18" />
-            </svg>
-          )}
+          {/* Garis tiga <-> silang (X) */}
+          <span
+            aria-hidden="true"
+            className="flex h-4 w-5 flex-col justify-between"
+          >
+            <span
+              className={`block h-0.5 w-full origin-center rounded-full bg-current transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none ${
+                isOpen ? "translate-y-[7px] rotate-45" : ""
+              }`}
+            />
+            <span
+              className={`block h-0.5 w-full rounded-full bg-current transition-all duration-200 ease-out motion-reduce:transition-none ${
+                isOpen ? "scale-x-0 opacity-0" : "scale-x-100 opacity-100"
+              }`}
+            />
+            <span
+              className={`block h-0.5 w-full origin-center rounded-full bg-current transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none ${
+                isOpen ? "-translate-y-[7px] -rotate-45" : ""
+              }`}
+            />
+          </span>
         </button>
       </div>
 
-      {/* Mobile Sidebar */}
-      {isOpen && (
-        <>
-          <div
-            className="fixed inset-0 z-40 bg-black/50 md:hidden"
-            onClick={() => setIsOpen(false)}
-          />
+      {/* Mobile Backdrop (selalu ter-render agar fade-in/out mulus) */}
+      <div
+        aria-hidden="true"
+        onClick={() => setIsOpen(false)}
+        className={`fixed inset-0 z-40 bg-black/50 transition-opacity duration-300 ease-out motion-reduce:transition-none md:hidden ${
+          isOpen ? "opacity-100" : "pointer-events-none opacity-0"
+        }`}
+      />
 
-          <aside className="fixed inset-y-0 left-0 z-50 w-64 border-r border-[#1C3B2E] shadow-xl md:hidden">
-            {sidebarContent}
-          </aside>
-        </>
-      )}
+      {/* Mobile Sidebar (satu elemen <aside>, hanya digeser) */}
+      <aside
+        id="cashier-mobile-drawer"
+        aria-hidden={!isOpen}
+        className={`fixed inset-y-0 left-0 z-50 w-64 transform border-r border-[#1C3B2E] transition-[transform,visibility,box-shadow] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] will-change-transform motion-reduce:transition-none md:hidden ${
+          isOpen
+            ? "visible translate-x-0 shadow-xl"
+            : "invisible -translate-x-full shadow-none"
+        }`}
+      >
+        {sidebarContent}
+      </aside>
 
       {/* Main Content */}
       <div className="min-h-screen md:ml-64">
