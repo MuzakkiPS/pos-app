@@ -10,7 +10,7 @@ function NavIcon({
   name,
   className = "h-4 w-4 shrink-0",
 }: {
-  name: "dashboard" | "categories" | "products" | "transactions" | "reports";
+  name: "dashboard" | "categories" | "products" | "transactions" | "reports" | "stock";
   className?: string;
 }) {
   switch (name) {
@@ -102,13 +102,38 @@ function NavIcon({
           <path d="M17 16v-3" />
         </svg>
       );
+          case "stock":
+      return (
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={1.85}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className={className}
+          aria-hidden="true"
+        >
+          {/* Rak penyimpanan */}
+          <path d="M3 21h18" />
+          <path d="M3 3v18" />
+          <path d="M21 3v18" />
+          <path d="M3 12h18" />
+          {/* Kotak bagian atas */}
+          <rect x="6" y="5.5" width="4.5" height="5" rx="0.75" />
+          <rect x="13.5" y="7" width="4" height="3.5" rx="0.75" />
+          {/* Kotak bagian bawah */}
+          <rect x="6" y="14.5" width="5.5" height="5" rx="0.75" />
+          <rect x="14.5" y="16" width="3" height="3.5" rx="0.75" />
+        </svg>
+      );
   }
 }
 
 const menuItems: {
   name: string;
   href: string;
-  icon: "dashboard" | "categories" | "products" | "transactions" | "reports";
+  icon: "dashboard" | "categories" | "products" | "transactions" | "reports" | "stock";
 }[] = [
   {
     name: "Dashboard",
@@ -124,6 +149,11 @@ const menuItems: {
     name: "Produk",
     href: "/products",
     icon: "products",
+  },
+  {
+    name: "Manajemen Stok",
+    href: "/stock",
+    icon: "stock",
   },
   {
     name: "Transaksi",

@@ -9,7 +9,7 @@ export default async function POSPage() {
   // Mengambil produk yang tersedia.
   const { data: products, error: productError } = await supabase
     .from("products")
-    .select("id, name, photo, price, category_id")
+    .select("id, name, photo, price, category_id, stock, track_stock")
     .eq("is_available", true)
     .order("name");
 
@@ -56,6 +56,10 @@ export default async function POSPage() {
             .from("product-images")
             .getPublicUrl(product.photo).data.publicUrl
         : null,
+
+          // Informasi manajemen stok
+      track_stock: product.track_stock,
+      stock: Number(product.stock ?? 0),
     };
   });
 

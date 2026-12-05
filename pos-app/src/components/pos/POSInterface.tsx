@@ -2,6 +2,7 @@
 
 import { useMemo, useState, useEffect, useRef } from "react";
 import type { PointerEvent as ReactPointerEvent } from "react";
+import { useRouter } from "next/navigation";
 import { createClient } from "@/src/lib/supabase/client";
 
 type Product = {
@@ -10,6 +11,8 @@ type Product = {
   price: number;
   category: string;
   photo: string | null;
+  track_stock: boolean;
+  stock: number;
 };
 
 type CartItem = {
@@ -39,6 +42,8 @@ const getCategory = (product: Product) =>
   product.category?.trim() || "Lainnya";
 
 export default function POSInterface({ products }: Props) {
+  const router = useRouter();
+
   const [cart, setCart] = useState<CartItem[]>([]);
   const [cash, setCash] = useState("");
   const [loading, setLoading] = useState(false);
@@ -185,41 +190,76 @@ export default function POSInterface({ products }: Props) {
     return () => clearTimeout(timer);
   }, [totalItems]);
 
-  function addProduct(product: Product) {
-    setReceipt(null);
-    setMessage("");
-    setErrorMessage("");
 
-    setCart((current) => {
-      const existing = current.find(
-        (item) => item.product.id === product.id
-      );
+    function addProduct(product: Product) {
+  const existing = cart.find(
+    (item) => item.product.id === product.id
+  );
 
-      if (existing) {
-        return current.map((item) =>
-          item.product.id === product.id
-            ? { ...item, quantity: item.quantity + 1 }
-            : item
-        );
-      }
-
-      return [...current, { product, quantity: 1 }];
-    });
-  }
-
-  function updateQuantity(productId: number, amount: number) {
-    setReceipt(null);
-
-    setCart((current) =>
-      current
-        .map((item) =>
-          item.product.id === productId
-            ? { ...item, quantity: item.quantity + amount }
-            : item
-        )
-        .filter((item) => item.quantity > 0)
+  // Produk dengan stok aktif tidak boleh melebihi stok tersedia.
+  if (
+    product.track_stock &&
+    (existing?.quantity ?? 0) >= product.stock
+  ) {
+    setErrorMessage(
+      `Stok ${product.name} tidak mencukupi. Stok tersedia: ${product.stock}.`
     );
+    return;
   }
+
+  setReceipt(null);
+  setMessage("");
+  setErrorMessage("");
+
+  setCart((current) => {
+    const existingItem = current.find(
+      (item) => item.product.id === product.id
+    );
+
+    if (existingItem) {
+      return current.map((item) =>
+        item.product.id === product.id
+          ? { ...item, quantity: item.quantity + 1 }
+          : item
+      );
+    }
+
+    return [...current, { product, quantity: 1 }];
+  });
+}
+
+function updateQuantity(productId: number, amount: number) {
+  const existing = cart.find(
+    (item) => item.product.id === productId
+  );
+
+  if (!existing) return;
+
+  // Cegah jumlah keranjang melebihi stok tersedia.
+  if (
+    amount > 0 &&
+    existing.product.track_stock &&
+    existing.quantity >= existing.product.stock
+  ) {
+    setErrorMessage(
+      `Stok ${existing.product.name} tidak mencukupi.`
+    );
+    return;
+  }
+
+  setErrorMessage("");
+  setReceipt(null);
+
+  setCart((current) =>
+    current
+      .map((item) =>
+        item.product.id === productId
+          ? { ...item, quantity: item.quantity + amount }
+          : item
+      )
+      .filter((item) => item.quantity > 0)
+  );
+}
 
   function removeItem(productId: number) {
     setReceipt(null);
@@ -279,6 +319,9 @@ export default function POSInterface({ products }: Props) {
       setCart([]);
       setCash("");
       setMessage("Transaksi berhasil disimpan.");
+
+      // Ambil ulang data produk agar stok terbaru ditampilkan.
+router.refresh();
     } catch (error) {
       setErrorMessage(
         error instanceof Error
@@ -448,59 +491,82 @@ export default function POSInterface({ products }: Props) {
             </p>
           ) : (
             <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
-              {filteredProducts.map((product) => {
-                const inCartQty =
-                  cart.find((item) => item.product.id === product.id)
-                    ?.quantity ?? 0;
+             {filteredProducts.map((product) => {
+  const inCartQty =
+    cart.find((item) => item.product.id === product.id)?.quantity ?? 0;
 
-                return (
-                  <button
-                    key={product.id}
-                    type="button"
-                    onClick={() => addProduct(product)}
-                    disabled={loading}
-                    className={`group relative overflow-hidden rounded-xl border bg-white text-left transition hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D261C] disabled:opacity-50 ${
-                      inCartQty > 0
-                        ? "border-[#0D261C] bg-[#FAF8F3]/40 ring-1 ring-[#0D261C]"
-                        : "border-stone-200 hover:border-[#C9972C]"
-                    }`}
-                  >
-                    {inCartQty > 0 && (
-                      <span
-                        className="absolute right-2 top-2 z-10 flex h-7 min-w-7 items-center justify-center rounded-full bg-[#0D261C] px-2 text-sm font-bold text-[#E5B94C] shadow"
-                        aria-label={`${inCartQty} di keranjang`}
-                      >
-                        {inCartQty}
-                      </span>
-                    )}
+  const isOutOfStock = product.track_stock && product.stock <= 0;
 
-                    {product.photo ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        src={product.photo}
-                        alt={product.name}
-                        className="h-28 w-full object-cover transition duration-300 group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100 sm:h-32"
-                      />
-                    ) : (
-                      <div className="flex h-28 items-center justify-center bg-[#FAF8F3] text-sm text-stone-400 sm:h-32">
-                        Tidak ada foto
-                      </div>
-                    )}
+  return (
+    <button
+      key={product.id}
+      type="button"
+      onClick={() => addProduct(product)}
+      disabled={loading || isOutOfStock}
+     className={`group relative isolate flex h-full flex-col items-stretch justify-start overflow-hidden rounded-xl border bg-white p-0 text-left transition hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D261C] disabled:opacity-50 ${
+        isOutOfStock ? "cursor-not-allowed hover:shadow-none" : ""
+      } ${
+        inCartQty > 0
+          ? "border-[#0D261C] bg-[#FAF8F3]/40 ring-1 ring-[#0D261C]"
+          : isOutOfStock
+          ? "border-stone-200"
+          : "border-stone-200 hover:border-[#C9972C]"
+      }`}
+    >
+      {inCartQty > 0 && (
+        <span
+          className="absolute right-2 top-2 z-10 flex h-7 min-w-7 items-center justify-center rounded-full bg-[#0D261C] px-2 text-sm font-bold text-[#E5B94C] shadow"
+          aria-label={`${inCartQty} di keranjang`}
+        >
+          {inCartQty}
+        </span>
+      )}
 
-                    <div className="p-3">
-                      <p className="font-semibold text-[#0D261C]">
-                        {product.name}
-                      </p>
-                      <p className="mt-1 text-xs text-stone-500">
-                        {getCategory(product)}
-                      </p>
-                      <p className="mt-2 font-bold text-black">
-                        {formatRupiah(product.price)}
-                      </p>
-                    </div>
-                  </button>
-                );
-              })}
+      {product.photo ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={product.photo}
+          alt={product.name}
+          className={`aspect-square w-full object-cover transition duration-300 motion-reduce:transition-none ${
+            isOutOfStock
+              ? "grayscale opacity-60"
+              : "group-hover:scale-[1.02] motion-reduce:group-hover:scale-100"
+          }`}
+        />
+      ) : (
+        <div
+          className={`flex aspect-square w-full items-center justify-center bg-[#FAF8F3] text-sm text-stone-400 ${
+            isOutOfStock ? "opacity-60" : ""
+          }`}
+        >
+          Tidak ada foto
+        </div>
+      )}
+
+      <div className="p-3">
+        <p className="font-semibold text-[#0D261C]">{product.name}</p>
+        <p className="mt-1 text-xs text-stone-500">{getCategory(product)}</p>
+        <p className="mt-2 font-bold text-black">
+          {formatRupiah(product.price)}
+        </p>
+
+        {product.track_stock && (
+          <p
+            className={`mt-1 text-xs font-medium ${
+              product.stock <= 0
+                ? "text-red-600"
+                : product.stock <= 5
+                ? "text-amber-600"
+                : "text-emerald-700"
+            }`}
+          >
+            {product.stock <= 0 ? "Stok habis" : `Stok: ${product.stock}`}
+          </p>
+        )}
+      </div>
+    </button>
+  );
+})}
             </div>
           )}
         </section>
@@ -623,7 +689,11 @@ export default function POSInterface({ products }: Props) {
                       <button
                         type="button"
                         onClick={() => updateQuantity(item.product.id, 1)}
-                        disabled={loading}
+                          disabled={
+    loading ||
+    (item.product.track_stock &&
+      item.quantity >= item.product.stock)
+  }
                         aria-label={`Tambah ${item.product.name}`}
                         className="h-9 w-9 rounded-md bg-slate-100 font-bold text-gray-500 transition active:scale-95 motion-reduce:transition-none motion-reduce:active:scale-100"
                       >
